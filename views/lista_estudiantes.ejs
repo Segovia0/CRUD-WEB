@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Estudiantes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .btn-editar {
+            background-color: #ffc107;
+            color: black;
+        }
+        .btn-eliminar {
+            background-color: #dc3545;
+            color: white;
+        }
+        .btn-volver {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .sin-datos {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+        }
+        .promedio {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Lista de Estudiantes</h1>
+        
+        <% if (lista.length > 0) { %>
+        <table>
+            <thead>
+                <tr>
+                    <th>Cédula</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Nota 1</th>
+                    <th>Nota 2</th>
+                    <th>Nota 3</th>
+                    <th>Nota 4</th>
+                    <th>Promedio</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% lista.forEach(function(alumno) { %>
+                <tr>
+                    <td><%= alumno.ci %></td>
+                    <td><%= alumno.nombre %></td>
+                    <td><%= alumno.apellido %></td>
+                    <td><%= alumno.nota1 %></td>
+                    <td><%= alumno.nota2 %></td>
+                    <td><%= alumno.nota3 %></td>
+                    <td><%= alumno.nota4 %></td>
+                    <td class="promedio"><%= alumno.promedio %></td>
+                    <td>
+                        <a href="/editar/<%= alumno.ci %>" class="btn btn-editar">Editar</a>
+                        <a href="/eliminar/<%= alumno.ci %>" class="btn btn-eliminar" onclick="return confirm('¿Estás seguro de eliminar a este estudiante?')">Eliminar</a>
+                    </td>
+                </tr>
+                <% }); %>
+            </tbody>
+        </table>
+        <% } else { %>
+        <div class="sin-datos">
+            <p>No hay estudiantes registrados aún.</p>
+        </div>
+        <% } %>
+        
+        <a href="/" class="btn-volver">← Volver al inicio</a>
+    </div>
+</body>
+</html>

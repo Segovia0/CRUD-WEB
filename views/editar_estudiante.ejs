@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Modificar Estudiante</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"], input[type="number"] { padding: 8px; width: 300px; }
+        button { background-color: #4CAF50; color: white; padding: 10px 15px; border: none; cursor: pointer; }
+        .cancelar { background-color: #9e9e9e; margin-left: 10px; text-decoration: none; padding: 10px 15px; color: white; display: inline-block;}
+    </style>
+</head>
+<body>
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Editar Estudiante</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 20px;
+                background-color: #f0f0f0;
+            }
+            .container {
+                max-width: 600px;
+                margin: 0 auto;
+                background-color: white;
+                padding: 30px;
+                border-radius: 10px;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            }
+            h1 {
+                color: #333;
+                text-align: center;
+            }
+            .form-group {
+                margin-bottom: 20px;
+            }
+            label {
+                display: block;
+                margin-bottom: 5px;
+                font-weight: bold;
+            }
+            input {
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #ddd;
+                border-radius: 5px;
+                font-size: 16px;
+            }
+            .notas-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+            }
+            .btn {
+                width: 100%;
+                padding: 12px;
+                background-color: #ffc107;
+                color: black;
+                border: none;
+                border-radius: 5px;
+                font-size: 18px;
+                cursor: pointer;
+            }
+            .btn:hover {
+                background-color: #e0a800;
+            }
+            .btn-volver {
+                display: block;
+                text-align: center;
+                margin-top: 20px;
+                color: #007bff;
+                text-decoration: none;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>Editar Estudiante</h1>
+            <form action="/actualizar-alumno" method="POST">
+                <input type="hidden" name="ciOriginal" value="<%= alumno.ci %>">
+                
+                <div class="form-group">
+                    <label for="ci">Cédula de Identidad:</label>
+                    <input type="number" id="ci" name="ci" value="<%= alumno.ci %>" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" value="<%= alumno.nombre %>" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="apellido">Apellido:</label>
+                    <input type="text" id="apellido" name="apellido" value="<%= alumno.apellido %>" required>
+                </div>
+                
+                <h3>Notas</h3>
+                <div class="notas-grid">
+                    <div class="form-group">
+                        <label for="nota1">Nota 1:</label>
+                        <input type="number" id="nota1" name="nota1" min="0" max="20" step="0.1" value="<%= alumno.nota1 %>" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="nota2">Nota 2:</label>
+                        <input type="number" id="nota2" name="nota2" min="0" max="20" step="0.1" value="<%= alumno.nota2 %>" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="nota3">Nota 3:</label>
+                        <input type="number" id="nota3" name="nota3" min="0" max="20" step="0.1" value="<%= alumno.nota3 %>" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="nota4">Nota 4:</label>
+                        <input type="number" id="nota4" name="nota4" min="0" max="20" step="0.1" value="<%= alumno.nota4 %>" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn">Actualizar Datos</button>
+            </form>
+            <a href="/estudiantes" class="btn-volver">← Volver a la lista</a>
+        </div>
+    </body>
+    </html>
